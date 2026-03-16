@@ -1,0 +1,128 @@
+{
+  "app": {
+    "name": "OpenMeetScribe",
+    "tagline": "Ihre Meetings. Ihr Gerät. Ihre Schlüssel."
+  },
+  "home": {
+    "title": "Besprechungen",
+    "noMeetings": "Keine Besprechungen vorhanden",
+    "noMeetingsHint": "Tippen Sie auf +, um Ihre erste Besprechung aufzuzeichnen",
+    "newMeeting": "Neue Besprechung",
+    "search": "Besprechungen suchen..."
+  },
+  "meeting": {
+    "title": "Besprechungstitel",
+    "date": "Datum",
+    "duration": "Dauer",
+    "language": "Sprache",
+    "notes": "Notizen",
+    "status": "Status",
+    "delete": "Besprechung löschen",
+    "deleteConfirm": "Möchten Sie diese Besprechung wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.",
+    "recorded": "Aufgezeichnet",
+    "transcribing": "Wird transkribiert",
+    "transcribed": "Transkribiert",
+    "protocoled": "Protokoll erstellt"
+  },
+  "recording": {
+    "title": "Aufnahme",
+    "start": "Aufnahme starten",
+    "stop": "Aufnahme stoppen",
+    "pause": "Pause",
+    "resume": "Fortsetzen",
+    "meetingTitle": "Besprechungstitel",
+    "meetingTitlePlaceholder": "z. B. Wöchentliches Team-Standup",
+    "selectLanguage": "Transkriptionssprache",
+    "saving": "Aufnahme wird gespeichert..."
+  },
+  "transcription": {
+    "title": "Transkription",
+    "start": "Transkription starten",
+    "inProgress": "Transkription läuft...",
+    "edit": "Bearbeiten",
+    "speaker": "Sprecher",
+    "noSegments": "Keine Transkriptionssegmente vorhanden",
+    "retranscribe": "Erneut transkribieren",
+    "modelNotLoaded": "Whisper-Modell nicht geladen. Bitte laden Sie es in den Einstellungen herunter."
+  },
+  "protocol": {
+    "title": "Protokoll",
+    "generate": "Protokoll generieren",
+    "generating": "Wird generiert...",
+    "selectTemplate": "Vorlage auswählen",
+    "selectProvider": "Anbieter auswählen",
+    "noProvider": "Kein Anbieter konfiguriert. Fügen Sie einen in den Einstellungen hinzu.",
+    "result": "Generiertes Protokoll",
+    "tokens": "Token",
+    "cost": "Geschätzte Kosten",
+    "export": "Exportieren",
+    "exportPdf": "Als PDF exportieren",
+    "exportDocx": "Als DOCX exportieren",
+    "regenerate": "Neu generieren",
+    "history": "Protokollverlauf"
+  },
+  "providers": {
+    "title": "LLM-Anbieter",
+    "add": "Anbieter hinzufügen",
+    "edit": "Anbieter bearbeiten",
+    "type": "Anbietertyp",
+    "name": "Anzeigename",
+    "apiKey": "API-Schlüssel",
+    "baseUrl": "Basis-URL",
+    "model": "Modell",
+    "authType": "Authentifizierungstyp",
+    "setDefault": "Als Standard festlegen",
+    "default": "Standard",
+    "testConnection": "Verbindung testen",
+    "connectionSuccess": "Verbindung erfolgreich!",
+    "connectionFailed": "Verbindung fehlgeschlagen. Bitte überprüfen Sie Ihren API-Schlüssel.",
+    "delete": "Anbieter löschen",
+    "deleteConfirm": "Möchten Sie diesen Anbieter wirklich löschen?",
+    "noProviders": "Keine Anbieter konfiguriert",
+    "noProvidersHint": "Fügen Sie einen LLM-Anbieter hinzu, um Besprechungsprotokolle zu generieren"
+  },
+  "templates": {
+    "title": "Protokollvorlagen",
+    "standard": "Standard-Besprechungsprotokoll",
+    "executive": "Zusammenfassung für die Geschäftsleitung",
+    "actionItems": "Maßnahmenpunkte",
+    "detailed": "Ausführliches Protokoll"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "general": "Allgemein",
+    "appLanguage": "App-Sprache",
+    "transcriptionLanguage": "Standard-Transkriptionssprache",
+    "theme": "Design",
+    "themeLight": "Hell",
+    "themeDark": "Dunkel",
+    "themeSystem": "System",
+    "whisperModel": "Whisper-Modell",
+    "downloadModel": "Modell herunterladen",
+    "modelDownloaded": "Modell heruntergeladen",
+    "modelNotDownloaded": "Modell nicht heruntergeladen",
+    "about": "Über",
+    "version": "Version",
+    "license": "Lizenz",
+    "privacy": "Datenschutz",
+    "privacyDescription": "Alle Daten verbleiben auf Ihrem Gerät. Keine Analysen, keine Telemetrie, kein Tracking."
+  },
+  "languages": {
+    "en": "Englisch",
+    "fr": "Französisch",
+    "de": "Deutsch"
+  },
+  "common": {
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "edit": "Bearbeiten",
+    "close": "Schließen",
+    "ok": "OK",
+    "error": "Fehler",
+    "success": "Erfolg",
+    "loading": "Wird geladen...",
+    "retry": "Erneut versuchen",
+    "back": "Zurück"
+  }
+}

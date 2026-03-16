@@ -1,3 +1,10 @@
+# Dependencies
+node_modules/
+
+# React Native
+.expo/
+__generated__/
+
 # Gradle files
 .gradle/
 build/
@@ -7,6 +14,8 @@ local.properties
 
 # Log/OS Files
 *.log
+.DS_Store
+Thumbs.db
 
 # Android Studio generated files and folders
 captures/
@@ -32,3 +41,23 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+# iOS (not used but in case)
+ios/Pods/
+ios/build/
+*.xcworkspace
+*.xcuserdata
+
+# Metro
+.metro-health-check*
+
+# Testing
+coverage/
+
+# Environment
+.env
+.env.*
+
+# Whisper models (large binary files)
+*.bin
+models/

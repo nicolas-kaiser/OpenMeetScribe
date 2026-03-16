@@ -1,0 +1,128 @@
+{
+  "app": {
+    "name": "OpenMeetScribe",
+    "tagline": "Vos réunions. Votre appareil. Vos clés."
+  },
+  "home": {
+    "title": "Réunions",
+    "noMeetings": "Aucune réunion",
+    "noMeetingsHint": "Appuyez sur le bouton + pour enregistrer votre première réunion",
+    "newMeeting": "Nouvelle réunion",
+    "search": "Rechercher des réunions..."
+  },
+  "meeting": {
+    "title": "Titre de la réunion",
+    "date": "Date",
+    "duration": "Durée",
+    "language": "Langue",
+    "notes": "Notes",
+    "status": "Statut",
+    "delete": "Supprimer la réunion",
+    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer cette réunion ? Cette action est irréversible.",
+    "recorded": "Enregistrée",
+    "transcribing": "Transcription en cours",
+    "transcribed": "Transcrite",
+    "protocoled": "Procès-verbal généré"
+  },
+  "recording": {
+    "title": "Enregistrement",
+    "start": "Démarrer l'enregistrement",
+    "stop": "Arrêter l'enregistrement",
+    "pause": "Pause",
+    "resume": "Reprendre",
+    "meetingTitle": "Titre de la réunion",
+    "meetingTitlePlaceholder": "ex. : Réunion d'équipe hebdomadaire",
+    "selectLanguage": "Langue de transcription",
+    "saving": "Sauvegarde de l'enregistrement..."
+  },
+  "transcription": {
+    "title": "Transcription",
+    "start": "Démarrer la transcription",
+    "inProgress": "Transcription en cours...",
+    "edit": "Modifier",
+    "speaker": "Intervenant",
+    "noSegments": "Aucun segment de transcription",
+    "retranscribe": "Re-transcrire",
+    "modelNotLoaded": "Modèle Whisper non chargé. Veuillez le télécharger dans les Paramètres."
+  },
+  "protocol": {
+    "title": "Procès-verbal",
+    "generate": "Générer le procès-verbal",
+    "generating": "Génération en cours...",
+    "selectTemplate": "Sélectionner un modèle",
+    "selectProvider": "Sélectionner un fournisseur",
+    "noProvider": "Aucun fournisseur configuré. Ajoutez-en un dans les Paramètres.",
+    "result": "Procès-verbal généré",
+    "tokens": "Jetons",
+    "cost": "Coût estimé",
+    "export": "Exporter",
+    "exportPdf": "Exporter en PDF",
+    "exportDocx": "Exporter en DOCX",
+    "regenerate": "Regénérer",
+    "history": "Historique des procès-verbaux"
+  },
+  "providers": {
+    "title": "Fournisseurs LLM",
+    "add": "Ajouter un fournisseur",
+    "edit": "Modifier le fournisseur",
+    "type": "Type de fournisseur",
+    "name": "Nom d'affichage",
+    "apiKey": "Clé API",
+    "baseUrl": "URL de base",
+    "model": "Modèle",
+    "authType": "Type d'authentification",
+    "setDefault": "Définir par défaut",
+    "default": "Par défaut",
+    "testConnection": "Tester la connexion",
+    "connectionSuccess": "Connexion réussie !",
+    "connectionFailed": "Connexion échouée. Veuillez vérifier votre clé API.",
+    "delete": "Supprimer le fournisseur",
+    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer ce fournisseur ?",
+    "noProviders": "Aucun fournisseur configuré",
+    "noProvidersHint": "Ajoutez un fournisseur LLM pour générer des procès-verbaux"
+  },
+  "templates": {
+    "title": "Modèles de procès-verbal",
+    "standard": "Procès-verbal standard",
+    "executive": "Résumé exécutif",
+    "actionItems": "Points d'action",
+    "detailed": "Compte rendu détaillé"
+  },
+  "settings": {
+    "title": "Paramètres",
+    "general": "Général",
+    "appLanguage": "Langue de l'application",
+    "transcriptionLanguage": "Langue de transcription par défaut",
+    "theme": "Thème",
+    "themeLight": "Clair",
+    "themeDark": "Sombre",
+    "themeSystem": "Système",
+    "whisperModel": "Modèle Whisper",
+    "downloadModel": "Télécharger le modèle",
+    "modelDownloaded": "Modèle téléchargé",
+    "modelNotDownloaded": "Modèle non téléchargé",
+    "about": "À propos",
+    "version": "Version",
+    "license": "Licence",
+    "privacy": "Confidentialité",
+    "privacyDescription": "Toutes les données restent sur votre appareil. Aucune analyse, aucune télémétrie, aucun suivi."
+  },
+  "languages": {
+    "en": "Anglais",
+    "fr": "Français",
+    "de": "Allemand"
+  },
+  "common": {
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "close": "Fermer",
+    "ok": "OK",
+    "error": "Erreur",
+    "success": "Succès",
+    "loading": "Chargement...",
+    "retry": "Réessayer",
+    "back": "Retour"
+  }
+}
