@@ -1,4 +1,5 @@
 import React from 'react';
+import { StyleSheet } from 'react-native';
 import { Chip } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
 import type { MeetingStatus } from '../types';
@@ -21,9 +22,15 @@ export function StatusChip({ status }: StatusChipProps) {
     <Chip
       compact
       style={{ backgroundColor: STATUS_COLORS[status] + '20' }}
-      textStyle={{ color: STATUS_COLORS[status], fontSize: 12 }}
+      textStyle={[styles.chipText, { color: STATUS_COLORS[status] }]}
     >
       {t(`meeting.${status}`)}
     </Chip>
   );
 }
+
+const styles = StyleSheet.create({
+  chipText: {
+    fontSize: 12,
+  },
+});

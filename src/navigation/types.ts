@@ -7,6 +7,7 @@ export type RootStackParamList = {
   Settings: undefined;
   Providers: undefined;
   AddProvider: undefined;
+  ModelDownload: undefined;
 };
 
 declare global {

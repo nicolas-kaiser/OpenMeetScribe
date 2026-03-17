@@ -1,0 +1,9 @@
+Initial release:
+- On-device audio recording (16kHz mono)
+- Local transcription via whisper.cpp (tiny/base/small models)
+- Transcript editor with speaker labels
+- BYOK multi-LLM protocol generation (Claude, Mistral, DeepSeek, Qwen, Gemini, custom)
+- 4 built-in protocol templates in EN/FR/DE
+- PDF and DOCX export
+- API keys stored in Android Keystore
+- Full i18n: English, French, German

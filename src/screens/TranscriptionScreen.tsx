@@ -4,9 +4,9 @@ import { Button, Card, Text, TextInput, IconButton } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../navigation/types';
-import { useMeetingStore } from '../stores';
+import { useMeetingStore, useSettingsStore } from '../stores';
 import { EmptyState } from '../components';
-import { transcribeAudio, isWhisperReady } from '../lib/audio/transcriber';
+import { transcribeAudio, isWhisperReady, loadWhisperModel } from '../lib/audio/transcriber';
 import type { Segment } from '../types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Transcription'>;
@@ -14,7 +14,8 @@ type Props = NativeStackScreenProps<RootStackParamList, 'Transcription'>;
 export function TranscriptionScreen({ route }: Props) {
   const { t } = useTranslation();
   const { meetingId } = route.params;
-  const { currentMeeting, segments, loadMeeting, insertSegments, updateSegmentText, updateSegmentSpeaker, updateMeeting } = useMeetingStore();
+  const { currentMeeting, segments, loadMeeting, insertSegments, updateSegmentText, updateMeeting } = useMeetingStore();
+  const { whisperModelPath } = useSettingsStore();
   const [transcribing, setTranscribing] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editText, setEditText] = useState('');
@@ -31,9 +32,22 @@ export function TranscriptionScreen({ route }: Props) {
   };
 
   const handleTranscribe = async () => {
-    if (!currentMeeting?.audioPath) return;
+    if (!currentMeeting?.audioPath) {
+      Alert.alert(t('common.error'), t('transcription.noAudioFile'));
+      return;
+    }
 
-    const ready = await isWhisperReady();
+    // Auto-load the model if a path is stored but the model isn't loaded yet
+    let ready = await isWhisperReady();
+    if (!ready && whisperModelPath) {
+      try {
+        await loadWhisperModel(whisperModelPath);
+        ready = await isWhisperReady();
+      } catch {
+        // fall through to the error below
+      }
+    }
+
     if (!ready) {
       Alert.alert(t('common.error'), t('transcription.modelNotLoaded'));
       return;
@@ -119,7 +133,7 @@ export function TranscriptionScreen({ route }: Props) {
             mode="contained"
             icon="text-recognition"
             loading={transcribing}
-            disabled={transcribing || !currentMeeting?.audioPath}
+            disabled={transcribing}
             onPress={handleTranscribe}
             style={styles.transcribeButton}
           >

@@ -33,7 +33,8 @@
     "meetingTitle": "Besprechungstitel",
     "meetingTitlePlaceholder": "z. B. Wöchentliches Team-Standup",
     "selectLanguage": "Transkriptionssprache",
-    "saving": "Aufnahme wird gespeichert..."
+    "saving": "Aufnahme wird gespeichert...",
+    "permissionDenied": "Mikrofonberechtigung ist erforderlich, um Besprechungen aufzuzeichnen."
   },
   "transcription": {
     "title": "Transkription",
@@ -43,7 +44,8 @@
     "speaker": "Sprecher",
     "noSegments": "Keine Transkriptionssegmente vorhanden",
     "retranscribe": "Erneut transkribieren",
-    "modelNotLoaded": "Whisper-Modell nicht geladen. Bitte laden Sie es in den Einstellungen herunter."
+    "modelNotLoaded": "Whisper-Modell nicht geladen. Bitte laden Sie es in den Einstellungen herunter.",
+    "noAudioFile": "Keine Audiodatei für dieses Meeting gefunden. Bitte erneut aufnehmen."
   },
   "protocol": {
     "title": "Protokoll",
@@ -111,6 +113,20 @@
     "en": "Englisch",
     "fr": "Französisch",
     "de": "Deutsch"
+  },
+  "modelDownload": {
+    "title": "Whisper-Modell",
+    "selectModel": "Wählen Sie ein Modell zum Herunterladen. Größere Modelle sind langsamer, aber genauer.",
+    "downloading": "Wird heruntergeladen…",
+    "downloaded": "Heruntergeladen",
+    "notDownloaded": "Nicht heruntergeladen",
+    "download": "Herunterladen",
+    "delete": "Löschen",
+    "setActive": "Dieses Modell verwenden",
+    "active": "Aktiv",
+    "downloadSuccess": "Modell erfolgreich heruntergeladen",
+    "downloadError": "Download fehlgeschlagen. Bitte überprüfen Sie Ihre Internetverbindung.",
+    "deleteConfirm": "Diese Modelldatei vom Gerät löschen?"
   },
   "common": {
     "save": "Speichern",

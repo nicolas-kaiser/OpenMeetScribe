@@ -1,0 +1,19 @@
+OpenMeetScribe ist ein datenschutzorientierter Besprechungsassistent, der alles auf Ihrem Gerät behält.
+
+<b>Transkription auf dem Gerät</b>
+Zeichnen Sie physische Besprechungen auf und transkribieren Sie diese lokal mit whisper.cpp. Keine Audiodaten verlassen jemals Ihr Telefon. Keine Cloud-Verarbeitung. Kein Abonnement für die Transkription.
+
+<b>Bringen Sie Ihren eigenen Schlüssel (BYOK)</b>
+Generieren Sie strukturierte Besprechungsprotokolle mit jedem LLM-Anbieter — Anthropic Claude, Mistral, DeepSeek, Qwen, Google Gemini oder jedem benutzerdefinierten OpenAI-kompatiblen Endpunkt (vLLM, Ollama usw.). Sie konfigurieren Ihre eigenen API-Schlüssel. Die App wird ohne Schlüssel geliefert.
+
+<b>Professionelle Protokolle</b>
+Wählen Sie aus 4 integrierten Vorlagen: Standard-Besprechungsprotokoll, Zusammenfassung für die Geschäftsleitung, Maßnahmenpunkte oder Ausführliches Protokoll. Passen Sie Vorlagen an oder erstellen Sie eigene. Exportieren Sie als PDF oder DOCX.
+
+<b>Mehrsprachig</b>
+Vollständige Unterstützung für Englisch, Französisch und Deutsch — sowohl für die App-Oberfläche als auch für die Transkription.
+
+<b>Datensouveränität</b>
+Alle Daten werden lokal in SQLite gespeichert. Keine Analysen. Keine Telemetrie. Kein Tracking. Keine Cloud-Synchronisierung. Ihre Besprechungen, Ihr Gerät, Ihre Schlüssel.
+
+<b>Open Source</b>
+Lizenziert unter AGPL-3.0. Vollständig prüfbar. Community-Beiträge sind willkommen.

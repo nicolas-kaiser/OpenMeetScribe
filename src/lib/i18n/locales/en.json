@@ -33,7 +33,8 @@
     "meetingTitle": "Meeting Title",
     "meetingTitlePlaceholder": "e.g., Weekly Team Standup",
     "selectLanguage": "Transcription Language",
-    "saving": "Saving recording..."
+    "saving": "Saving recording...",
+    "permissionDenied": "Microphone permission is required to record meetings."
   },
   "transcription": {
     "title": "Transcription",
@@ -43,7 +44,8 @@
     "speaker": "Speaker",
     "noSegments": "No transcription segments yet",
     "retranscribe": "Re-transcribe",
-    "modelNotLoaded": "Whisper model not loaded. Please download it in Settings."
+    "modelNotLoaded": "Whisper model not loaded. Please download it in Settings.",
+    "noAudioFile": "No audio file found for this meeting. Please record again."
   },
   "protocol": {
     "title": "Protocol",
@@ -111,6 +113,20 @@
     "en": "English",
     "fr": "French",
     "de": "German"
+  },
+  "modelDownload": {
+    "title": "Whisper Model",
+    "selectModel": "Select a model to download. Larger models are slower but more accurate.",
+    "downloading": "Downloading…",
+    "downloaded": "Downloaded",
+    "notDownloaded": "Not downloaded",
+    "download": "Download",
+    "delete": "Delete",
+    "setActive": "Use this model",
+    "active": "Active",
+    "downloadSuccess": "Model downloaded successfully",
+    "downloadError": "Download failed. Please check your internet connection.",
+    "deleteConfirm": "Delete this model file from your device?"
   },
   "common": {
     "save": "Save",

@@ -1,11 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { View, StyleSheet } from 'react-native';
+import { View, StyleSheet, Alert } from 'react-native';
 import { Button, Text, TextInput, SegmentedButtons } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../navigation/types';
 import { useMeetingStore, useRecordingStore, useSettingsStore } from '../stores';
 import { initAudioStream, startCapture, stopCapture, saveRecording, getRecordingDuration } from '../lib/audio/recorder';
+import { requestAudioPermission } from '../lib/permissions';
 import type { SupportedLanguage } from '../types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Recording'>;
@@ -33,10 +34,16 @@ export function RecordingScreen({ navigation }: Props) {
     return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
   };
 
-  const handleStart = () => {
+  const handleStart = async () => {
+    const hasPermission = await requestAudioPermission();
+    if (!hasPermission) {
+      Alert.alert(t('common.error'), t('recording.permissionDenied'));
+      return;
+    }
+
     const meetingTitle = title.trim() || `Meeting ${new Date().toLocaleString()}`;
     const meeting = createMeeting(meetingTitle, new Date().toISOString(), language);
-    const audioPath = startCapture(meeting.id);
+    const audioPath = await startCapture(meeting.id);
     updateMeeting(meeting.id, { audioPath });
     startRecording(meeting.id);
 
@@ -47,17 +54,21 @@ export function RecordingScreen({ navigation }: Props) {
 
   const handleStop = async () => {
     if (timerRef.current) clearInterval(timerRef.current);
+
+    // Capture meetingId synchronously BEFORE any awaits or state resets
+    // to avoid the cleanup effect nulling it out during async execution.
+    const meetingId = useRecordingStore.getState().meetingId;
+
     stopCapture();
     stopRecordingState();
 
     const audioPath = await saveRecording();
-    const meetingId = useRecordingStore.getState().meetingId;
 
     if (meetingId) {
-      const durationSec = Math.floor(durationMs / 1000);
+      const durationSec = Math.floor(useRecordingStore.getState().durationMs / 1000);
       updateMeeting(meetingId, {
         durationSeconds: durationSec,
-        audioPath: audioPath ?? undefined,
+        ...(audioPath ? { audioPath } : {}),
       });
       reset();
       navigation.replace('MeetingDetail', { meetingId });

@@ -1,12 +1,14 @@
 import LiveAudioStream from 'react-native-live-audio-stream';
 import ReactNativeBlobUtil from 'react-native-blob-util';
+import { DeviceEventEmitter, type EmitterSubscription } from 'react-native';
 
 const SAMPLE_RATE = 16000;
 const CHANNELS = 1;
 const BITS_PER_SAMPLE = 16;
 
 let audioFilePath: string | null = null;
-let pcmChunks: string[] = [];
+let totalBytesWritten = 0;
+let dataSubscription: EmitterSubscription | null = null;
 
 export function initAudioStream(): void {
   const dir = ReactNativeBlobUtil.fs.dirs.DocumentDir;
@@ -19,48 +21,52 @@ export function initAudioStream(): void {
   });
 }
 
-export function startCapture(meetingId: string): string {
-  pcmChunks = [];
+export async function startCapture(meetingId: string): Promise<string> {
+  totalBytesWritten = 0;
   const dir = ReactNativeBlobUtil.fs.dirs.DocumentDir;
-  audioFilePath = `${dir}/recordings/${meetingId}.pcm`;
+  const recordingsDir = `${dir}/recordings`;
+  audioFilePath = `${recordingsDir}/${meetingId}.pcm`;
+
+  const exists = await ReactNativeBlobUtil.fs.isDir(recordingsDir);
+  if (!exists) {
+    await ReactNativeBlobUtil.fs.mkdir(recordingsDir);
+  }
+
+  // Create empty file so appendFile works from the start
+  await ReactNativeBlobUtil.fs.writeFile(audioFilePath, '', 'utf8');
+
+  // bypass LiveAudioStream.on() which uses a broken NativeEventEmitter on
+  // New Architecture / Bridgeless — subscribe via DeviceEventEmitter directly,
+  // matching RCTDeviceEventEmitter.emit("data", ...) on the Android native side.
+  dataSubscription?.remove();
+  dataSubscription = DeviceEventEmitter.addListener('data', (chunk: string) => {
+    // Each chunk is a standalone valid base64 string — append raw bytes individually
+    // to avoid invalid base64 from concatenating padded strings.
+    const byteCount = Math.floor((chunk.replace(/=+$/, '').length * 3) / 4);
+    totalBytesWritten += byteCount;
+    ReactNativeBlobUtil.fs.appendFile(audioFilePath!, chunk, 'base64').catch(() => {});
+  });
 
   LiveAudioStream.start();
-
-  LiveAudioStream.on('data', (data: string) => {
-    pcmChunks.push(data);
-  });
 
   return audioFilePath;
 }
 
 export function stopCapture(): void {
   LiveAudioStream.stop();
+  dataSubscription?.remove();
+  dataSubscription = null;
 }
 
 export async function saveRecording(): Promise<string | null> {
-  if (!audioFilePath || pcmChunks.length === 0) return null;
-
-  const dir = audioFilePath.substring(0, audioFilePath.lastIndexOf('/'));
-  const exists = await ReactNativeBlobUtil.fs.isDir(dir);
-  if (!exists) {
-    await ReactNativeBlobUtil.fs.mkdir(dir);
-  }
-
-  // Concatenate all base64 PCM chunks
-  const combined = pcmChunks.join('');
-  await ReactNativeBlobUtil.fs.writeFile(audioFilePath, combined, 'base64');
-
+  if (!audioFilePath || totalBytesWritten === 0) return null;
   const savedPath = audioFilePath;
-  pcmChunks = [];
   audioFilePath = null;
-
+  totalBytesWritten = 0;
   return savedPath;
 }
 
 export function getRecordingDuration(): number {
-  // Each chunk: base64 encoded 16-bit mono PCM at 16kHz
-  const totalBase64Chars = pcmChunks.reduce((sum, chunk) => sum + chunk.length, 0);
-  const totalBytes = (totalBase64Chars * 3) / 4;
-  const totalSamples = totalBytes / (BITS_PER_SAMPLE / 8);
+  const totalSamples = totalBytesWritten / (BITS_PER_SAMPLE / 8);
   return (totalSamples / SAMPLE_RATE) * 1000; // ms
 }

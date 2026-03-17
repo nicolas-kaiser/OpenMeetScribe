@@ -12,6 +12,7 @@ import {
   SettingsScreen,
   ProvidersScreen,
   AddProviderScreen,
+  ModelDownloadScreen,
 } from '../screens';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -76,6 +77,11 @@ export function RootNavigator() {
         name="AddProvider"
         component={AddProviderScreen}
         options={{ title: t('providers.add') }}
+      />
+      <Stack.Screen
+        name="ModelDownload"
+        component={ModelDownloadScreen}
+        options={{ title: t('modelDownload.title') }}
       />
     </Stack.Navigator>
   );

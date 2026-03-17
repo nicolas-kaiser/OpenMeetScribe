@@ -1,0 +1,11 @@
+# Copy this file to release-signing.properties and fill in your values.
+# DO NOT commit release-signing.properties to git — it is listed in .gitignore.
+#
+# Generate a keystore with:
+#   keytool -genkey -v -keystore release.keystore \
+#           -alias openmeetscribe -keyalg RSA -keysize 2048 -validity 10000
+#
+storeFile=release.keystore
+storePassword=
+keyAlias=openmeetscribe
+keyPassword=

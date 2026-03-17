@@ -1,6 +1,6 @@
 import React from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
-import { List, Divider, Text, SegmentedButtons } from 'react-native-paper';
+import { List, Divider, SegmentedButtons } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../navigation/types';
@@ -11,7 +11,7 @@ type Props = NativeStackScreenProps<RootStackParamList, 'Settings'>;
 
 export function SettingsScreen({ navigation }: Props) {
   const { t, i18n } = useTranslation();
-  const { appLanguage, transcriptionLanguage, theme, setAppLanguage, setTranscriptionLanguage, setTheme } = useSettingsStore();
+  const { appLanguage, transcriptionLanguage, theme, whisperModelSize, setAppLanguage, setTranscriptionLanguage, setTheme } = useSettingsStore();
 
   const handleAppLanguageChange = (lang: string) => {
     setAppLanguage(lang as SupportedLanguage);
@@ -73,6 +73,23 @@ export function SettingsScreen({ navigation }: Props) {
               style={styles.segmented}
             />
           }
+        />
+      </List.Section>
+
+      <Divider />
+
+      <List.Section>
+        <List.Subheader>{t('settings.whisperModel')}</List.Subheader>
+        <List.Item
+          title={t('settings.whisperModel')}
+          description={
+            whisperModelSize
+              ? `${whisperModelSize} — ${t('settings.modelDownloaded')}`
+              : t('settings.modelNotDownloaded')
+          }
+          left={props => <List.Icon {...props} icon="microphone" />}
+          onPress={() => navigation.navigate('ModelDownload')}
+          right={props => <List.Icon {...props} icon="chevron-right" />}
         />
       </List.Section>
 

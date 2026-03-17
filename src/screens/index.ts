@@ -6,3 +6,4 @@ export { ProtocolScreen } from './ProtocolScreen';
 export { SettingsScreen } from './SettingsScreen';
 export { ProvidersScreen } from './ProvidersScreen';
 export { AddProviderScreen } from './AddProviderScreen';
+export { ModelDownloadScreen } from './ModelDownloadScreen';

@@ -1,0 +1,19 @@
+OpenMeetScribe is a privacy-first meeting assistant that keeps everything on your device.
+
+<b>On-Device Transcription</b>
+Record physical meetings and transcribe them locally using whisper.cpp. No audio ever leaves your phone. No cloud processing. No subscriptions for transcription.
+
+<b>Bring Your Own Key (BYOK)</b>
+Generate structured meeting protocols using any LLM provider — Anthropic Claude, Mistral, DeepSeek, Qwen, Google Gemini, or any custom OpenAI-compatible endpoint (vLLM, Ollama, etc.). You configure your own API keys. The app ships with zero keys.
+
+<b>Professional Protocols</b>
+Choose from 4 built-in templates: Standard Meeting Protocol, Executive Summary, Action Items Focus, or Detailed Minutes. Customize templates or create your own. Export as PDF or DOCX.
+
+<b>Multilingual</b>
+Full support for English, French, and German — both for the app interface and transcription.
+
+<b>Data Sovereignty</b>
+All data stored locally in SQLite. No analytics. No telemetry. No tracking. No cloud sync. Your meetings, your device, your keys.
+
+<b>Open Source</b>
+Licensed under AGPL-3.0. Fully auditable. Community contributions welcome.

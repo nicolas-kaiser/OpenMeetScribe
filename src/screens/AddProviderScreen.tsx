@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ScrollView, StyleSheet, Alert, View } from 'react-native';
-import { Button, TextInput, Text, SegmentedButtons, Menu } from 'react-native-paper';
+import { Button, TextInput, Text, Menu } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../navigation/types';
@@ -56,7 +56,7 @@ export function AddProviderScreen({ navigation }: Props) {
         valid ? t('common.success') : t('common.error'),
         valid ? t('providers.connectionSuccess') : t('providers.connectionFailed'),
       );
-    } catch (error) {
+    } catch {
       Alert.alert(t('common.error'), t('providers.connectionFailed'));
     } finally {
       setTesting(false);

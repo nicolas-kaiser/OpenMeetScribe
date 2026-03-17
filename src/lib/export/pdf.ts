@@ -1,9 +1,10 @@
-import RNHTMLtoPDF from 'react-native-html-to-pdf';
-
 export async function exportToPdf(
   title: string,
   markdownContent: string,
 ): Promise<string> {
+  // Dynamic import defers module evaluation until first call, avoiding
+  // TurboModuleRegistry.getEnforcing('HtmlToPdf') at bundle bootstrap time.
+  const { generatePDF } = await import('react-native-html-to-pdf');
   const html = `
     <!DOCTYPE html>
     <html>
@@ -31,7 +32,7 @@ export async function exportToPdf(
     </html>
   `;
 
-  const result = await RNHTMLtoPDF.convert({
+  const result = await generatePDF({
     html,
     fileName: title.replace(/[^a-zA-Z0-9]/g, '_'),
     directory: 'Documents',

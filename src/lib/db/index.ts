@@ -1,6 +1,9 @@
 export { getDatabase, closeDatabase } from './database';
-export * as meetingsRepo from './repositories/meetings';
-export * as segmentsRepo from './repositories/segments';
-export * as protocolsRepo from './repositories/protocols';
-export * as providersRepo from './repositories/providers';
-export * as templatesRepo from './repositories/templates';
+
+import * as meetingsRepo from './repositories/meetings';
+import * as segmentsRepo from './repositories/segments';
+import * as protocolsRepo from './repositories/protocols';
+import * as providersRepo from './repositories/providers';
+import * as templatesRepo from './repositories/templates';
+
+export { meetingsRepo, segmentsRepo, protocolsRepo, providersRepo, templatesRepo };

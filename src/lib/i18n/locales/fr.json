@@ -33,7 +33,8 @@
     "meetingTitle": "Titre de la réunion",
     "meetingTitlePlaceholder": "ex. : Réunion d'équipe hebdomadaire",
     "selectLanguage": "Langue de transcription",
-    "saving": "Sauvegarde de l'enregistrement..."
+    "saving": "Sauvegarde de l'enregistrement...",
+    "permissionDenied": "L'autorisation du microphone est nécessaire pour enregistrer les réunions."
   },
   "transcription": {
     "title": "Transcription",
@@ -43,7 +44,8 @@
     "speaker": "Intervenant",
     "noSegments": "Aucun segment de transcription",
     "retranscribe": "Re-transcrire",
-    "modelNotLoaded": "Modèle Whisper non chargé. Veuillez le télécharger dans les Paramètres."
+    "modelNotLoaded": "Modèle Whisper non chargé. Veuillez le télécharger dans les Paramètres.",
+    "noAudioFile": "Aucun fichier audio trouvé pour cette réunion. Veuillez enregistrer à nouveau."
   },
   "protocol": {
     "title": "Procès-verbal",
@@ -111,6 +113,20 @@
     "en": "Anglais",
     "fr": "Français",
     "de": "Allemand"
+  },
+  "modelDownload": {
+    "title": "Modèle Whisper",
+    "selectModel": "Sélectionnez un modèle à télécharger. Les modèles plus grands sont plus lents mais plus précis.",
+    "downloading": "Téléchargement…",
+    "downloaded": "Téléchargé",
+    "notDownloaded": "Non téléchargé",
+    "download": "Télécharger",
+    "delete": "Supprimer",
+    "setActive": "Utiliser ce modèle",
+    "active": "Actif",
+    "downloadSuccess": "Modèle téléchargé avec succès",
+    "downloadError": "Échec du téléchargement. Veuillez vérifier votre connexion Internet.",
+    "deleteConfirm": "Supprimer ce fichier modèle de votre appareil ?"
   },
   "common": {
     "save": "Enregistrer",

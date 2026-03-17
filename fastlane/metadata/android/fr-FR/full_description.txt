@@ -1,0 +1,19 @@
+OpenMeetScribe est un assistant de réunion axé sur la confidentialité qui conserve tout sur votre appareil.
+
+<b>Transcription sur l'appareil</b>
+Enregistrez vos réunions physiques et transcrivez-les localement grâce à whisper.cpp. Aucun audio ne quitte jamais votre téléphone. Aucun traitement cloud. Aucun abonnement pour la transcription.
+
+<b>Apportez votre propre clé (BYOK)</b>
+Générez des procès-verbaux structurés avec n'importe quel fournisseur LLM — Anthropic Claude, Mistral, DeepSeek, Qwen, Google Gemini, ou tout point de terminaison compatible OpenAI (vLLM, Ollama, etc.). Vous configurez vos propres clés API. L'application ne fournit aucune clé.
+
+<b>Procès-verbaux professionnels</b>
+Choisissez parmi 4 modèles intégrés : Procès-verbal standard, Résumé exécutif, Points d'action, ou Compte rendu détaillé. Personnalisez les modèles ou créez les vôtres. Exportez en PDF ou DOCX.
+
+<b>Multilingue</b>
+Prise en charge complète de l'anglais, du français et de l'allemand — aussi bien pour l'interface que pour la transcription.
+
+<b>Souveraineté des données</b>
+Toutes les données sont stockées localement dans SQLite. Aucune analyse. Aucune télémétrie. Aucun suivi. Aucune synchronisation cloud. Vos réunions, votre appareil, vos clés.
+
+<b>Open Source</b>
+Sous licence AGPL-3.0. Entièrement auditable. Les contributions de la communauté sont les bienvenues.

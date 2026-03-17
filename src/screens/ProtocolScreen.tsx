@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, ScrollView, StyleSheet, Alert, Share } from 'react-native';
+import { View, ScrollView, StyleSheet, Alert } from 'react-native';
 import { Button, Card, Text, Menu, Divider } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -17,7 +17,7 @@ export function ProtocolScreen({ route }: Props) {
   const { t } = useTranslation();
   const { meetingId } = route.params;
   const { currentMeeting, segments, protocols, loadMeeting, addProtocol } = useMeetingStore();
-  const { providers, defaultProvider, loadProviders } = useProviderStore();
+  const { defaultProvider, loadProviders } = useProviderStore();
   const [generating, setGenerating] = useState(false);
   const [templates, setTemplates] = useState<Template[]>([]);
   const [selectedTemplate, setSelectedTemplate] = useState<Template | null>(null);
